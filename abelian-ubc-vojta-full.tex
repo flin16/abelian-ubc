@@ -1,0 +1,555 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Uniform Rational Torsion at Arbitrary Reduction from Bounded-Degree Vojta},pdfauthor={Fengyuan Lin}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Az}{\mathcal Z}
+\newcommand{\hF}{h_{\mathrm F}^{\mathrm{st}}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\jet}{\operatorname{jet}}
+
+\title[Uniform rational torsion from bounded-degree Vojta]{Uniform Rational Torsion\\
+from Bounded-Degree Vojta}
+\author{Fengyuan Lin}
+\setlength{\emergencystretch}{2em}
+\date{December 12, 2026}
+\begin{document}
+\begin{abstract}
+Assuming the bounded-degree Vojta height inequality with empty
+boundary, we deduce uniform boundedness of the entire rational
+torsion subgroup of abelian varieties of fixed dimension over a
+fixed number field, with arbitrary reduction. At bad places
+which become good after semistabilization, the original rational
+points reduce to the inertia-fixed locus. Vanishing along that
+locus gives small sections; we explicitly pay for taking the
+leading jet at the same original rational torsion point. This
+replaces the lost bad-place contribution without comparing
+the auxiliary discriminant with the conductor after base change.
+The dimension induction takes place over one fixed field.
+\end{abstract}
+\maketitle
+
+\section{Statement and height input}
+
+For a number field \(F\), put \(d(F)=\log|\operatorname{disc}F|/[F:\QQ]\),
+and for an abelian variety \(A/F\) put
+\[
+ R_F(A)=\frac{1}{[F:\QQ]}\sum_{v\ {\rm bad\ for}\ A/F}\log\Nm v.
+\]
+The height \(\hF\) is the stable Faltings height. Weil heights are
+absolute and logarithmic.
+
+\begin{hypothesis}[Bounded-degree Vojta, empty boundary]\label{hyp}
+Let \(X/k\) be a smooth geometrically integral projective variety of
+general type, \(H\) an ample line bundle, and \(U\subseteq X\) an open
+such that every positive-dimensional integral subvariety of
+\(X_{\bar k}\) meeting \(U_{\bar k}\) is of general type. For each
+\(a\ge1\) there are \(c>0\) and \(C\), depending on the fixed data
+and \(a\), such that
+\[
+ c\,h_H(x)\le d(k(x))+C
+ \qquad (x\in U(\bar k),\ [k(x):k]\le a).
+\]
+\end{hypothesis}
+
+This is the empty-boundary height input of \cite[Theorem B]{OAI},
+used here as a hypothesis. We do not verify the proof of that
+input. Only its fixed high-level Siegel instances are needed.
+
+\begin{theorem}\label{thm:main}
+Assume Hypothesis~\ref{hyp}. Given a number field \(K\) and an
+integer \(g\ge1\), there is a constant \(B_{K,g}\) such that
+\(\# A(K)_{\mathrm{tors}}\le B_{K,g}\) for every \(g\)-dimensional
+abelian variety \(A/K\).
+\end{theorem}
+
+For \([K:\QQ]\le d\) one may take \(B(g,d)=\max_{1\le r\le d}B_{\QQ,gr}\),
+since \(B=\operatorname{Res}_{K/\QQ}A\) has dimension \(g[K:\QQ]\)
+and \(B(\QQ)=A(K)\) as groups.
+
+In particular this covers all abelian surfaces over \(\QQ\),
+including nonsimple surfaces, with no restriction on the
+polarization, reduction, or primary parts. We use the
+semistable estimates of Gao--Gu \cite{GG}; their \S10 and
+footnote~8 already identify tame potentially good places as a
+source of extra smallness. We make this contribution quantitative
+over one fixed base field and pay for taking the jet. The
+small-section and multiplicity method follows Gao--Gu's
+development of the approaches of Edixhoven and Looper--Yap.
+
+\begin{lemma}[Height over the original field]\label{lem:height}
+Under Hypothesis~\ref{hyp}, for fixed \(a,g\) and every
+\(g\)-dimensional \(A/F\) with \([F:\QQ]\le a\),
+\[
+ \hF(A)\ll_{g,a}1+d(F)+R_F(A).
+\]
+\end{lemma}
+
+\begin{proof}
+Zarhin's construction \(B=\Az(A)=(A\times A^\vee)^4\) admits a
+principal polarization induced by a symmetric ample line bundle
+over \(F\) \cite[Lemma B.1]{GG}. It has the same good places as
+\(A\), and \(\hF(B)=8\hF(A)\). For \(b=8g\), fix \(n>12b\)
+divisible by eight and let \(k=\QQ(\zeta_n)\). Let \(U/k\) be the
+fine Siegel moduli scheme of principally polarized abelian
+varieties of dimension \(b\) with symplectic level \(n\) for
+\(\zeta_n\); fix a smooth projective compactification \(X\) and
+an ample \(H\). Brunebarbe's theorem \cite[Theorem 1.4]{Brun}
+supplies the general type condition for \(X\) and the
+positive-dimensional subvarieties meeting \(U\).
+
+The field \(L=F(B[n])\) contains \(k\), is Galois over \(F\),
+and has degree at most \(D_n=|\operatorname{GL}_{2b}(\ZZ/n\ZZ)|\)
+over \(F\). Its moduli point \(x\in U(L)\) has
+\([k(x):k]\le aD_n\). Hypothesis~\ref{hyp} and transitivity of
+the different give \(h_H(x)\ll_{g,a}1+d(L)\).
+Fixed theta-null coordinates on high level give a projective
+Weil height \(O_g(1+h_H(x))\) on \(U\) (use finitely many
+homogeneous presentations covering \(U\)).
+The stable Faltings-to-theta height comparison
+\cite[Corollary 1.3(1)]{Paz} gives \(\hF(B)\ll_g 1+h_H(x)\).
+
+The extension \(L/F\) is unramified at good places away from \(n\).
+At a finite \(w\mid v\), the relative different exponent is at
+most \(e(w/v)-1+v_w(e(w/v))\), with \(v_w\) integer normalized.
+Use the derivative of the Eisenstein minimal polynomial of a
+uniformizer over the maximal unramified subextension: the
+nonzero terms have distinct valuations modulo \(e(w/v)\).
+After summing and normalizing by \([L:\QQ]\), the first term
+costs at most \(R_F(A)+\log\operatorname{rad}(n)\); the second
+costs at most \(\log[L:F]\), since \(e(w/v)\mid[L:F]\).
+Thus \(d(L)\le d(F)+R_F(A)+O_g(1)\).
+\end{proof}
+
+\section{A fixed base field and two sources of smallness}
+
+Fix \(K,g\) and write \(G=8g\). Choose \(D\) bounding the degrees
+of full \(15\)-torsion fields over the ground field for all
+dimensions at most \(G\). A fixed extension \(K_0/K\) makes all
+abelian varieties over \(K\) in that dimension range semistable
+above all rational primes \(p\le D\). Indeed, at each of the
+finitely many places in question of \(K\) fix an odd prime
+\(\ell\ne p\). Trivializing full \(\ell\)-torsion gives
+semistability: a quasi-unipotent \(\ell\)-adic inertia matrix
+congruent to \(1\) modulo \(\ell\) has all eigenvalues \(1\)
+(the only root of unity congruent to \(1\) in this sense for
+odd \(\ell\)). The degrees of the local splitting fields are
+bounded. There are finitely many local extensions of bounded
+degree, so weak approximation and Krasner's lemma put their
+local composita in one global extension, which we take Galois
+over \(K\).
+
+Work with all \(C/K_0\) of dimension \(b\le G\) semistable above
+\(p\le D\), whether or not defined over \(K\). This class is
+closed under abelian subvarieties and duals, and products within
+the dimension limit. Put \(L=K_0(C[15])\); using one of \(3,5\)
+at each place shows that \(C_L\) is semistable.
+Write \(R=R_{K_0}(C)=R_{\mathrm{pers}}+R_{\mathrm{lost}}\)
+according as an originally bad place stays bad or becomes
+good in \(L\). The lost places are precisely the bad
+potentially good places, since semistable potentially good
+reduction is good. For \(S=[L:\QQ]^{-1}\sum_{w\ {\rm above\ lost}}\log\Nm w\),
+the local degree formula gives
+\begin{equation}\label{eq:rad}
+ S\ge R_{\mathrm{lost}}/D,\qquad
+ R_L(C_L)\ge R_{\mathrm{pers}}/D .
+\end{equation}
+At a lost place the residue characteristic is \(>D\), so
+\(L/K_0\) is tame there.
+
+For \(b>0\), take a symmetric ample line bundle \(M\) of minimal
+degree over \(K_0\) and set \(H_C=1+\max(0,\hF(C))+\log h^0(C,M)\).
+By Lemma~\ref{lem:height} and the Gaudron--R\'emond polarization
+bound cited in \cite[Corollary 12.4]{GG},
+\begin{equation}\label{eq:H}
+ H_C\ll_{G,K_0}1+R .
+\end{equation}
+If the polarization bound is stated for homomorphisms, pull
+back the Poincar\'e bundle along \((1,\lambda)\) for the
+resulting polarization \(\lambda\); this gives a symmetric
+line bundle over \(K_0\) inducing \(2\lambda\). The extra
+cost in the logarithm is \(b\log 2\).
+
+For a nonempty subset \(\Gamma\subset C(K_0)_{\mathrm{tors}}\), define
+\begin{equation}\label{eq:capture}
+ N_\Gamma=\min_{Y\subsetneq C_{\overline{K_0}}}
+ \left(\#\im(\Gamma\longrightarrow C/Y)
+        \frac{h^0(Y,M|_Y)}{h^0(C,M)}\right)^{1/\operatorname{codim}Y},
+\end{equation}
+where \(Y\) ranges over proper abelian subvarieties, including
+zero. By Gaudron--R\'emond \cite[Lemma 6.1]{GR}, as used in
+\cite[(6.9)--(6.10)]{GG}, the minimum is attained by a
+\(Y\) over \(K_0\). Apply this to the original rational set,
+not to the torsion over the varying field \(L\).
+
+\begin{proposition}\label{prop:capture}
+There is a partition of \(C(K_0)_{\mathrm{tors}}\) into a bounded
+number of nonempty sets \(\Gamma\) with \(N_\Gamma\ll_{G,K_0}1\).
+\end{proposition}
+
+If \(R<1\) or \(R_{\mathrm{pers}}\ge R_{\mathrm{lost}}\), apply
+Gao--Gu \cite[Theorem \(6.1'\)]{GG} to \(C_L\).
+The numerator of their bound for each part is \(O(H_C+\log[L:\QQ])\).
+The denominator has an archimedean floor \(\gg_G 1/[L:\QQ]\)
+and finite part
+\[
+ W=\frac1{[L:\QQ]}\sum_{w\ {\rm bad\ for}\ C_L}
+        (\#\Phi_w)^{-1/r_w}\log\Nm w ,
+\]
+where \(r_w\) is the toric rank and \(\Phi_w\) the component
+group. Cauchy--Schwarz and the boundary height bound
+\cite[Proposition 8.1]{GG} give
+\(W\gg_G R_L(C_L)^2/(1+\max(0,\hF(C)))\).
+If \(R\ge1\) and \(R_{\mathrm{pers}}\ge R_{\mathrm{lost}}\), this
+is \(\gg_{G,K_0}1+R\) by \eqref{eq:rad} and \eqref{eq:H}.
+If \(R<1\), the archimedean floor suffices. Intersect the
+Gao--Gu parts with \(C(K_0)_{\rm tors}\); every geometric
+quotient count can only decrease.
+
+It remains to handle \(R\ge1\), \(R_{\mathrm{lost}}>R_{\mathrm{pers}}\).
+Then
+\begin{equation}\label{eq:S}
+ S\gg_G 1+R,\qquad H_C\ll_{G,K_0}S.
+\end{equation}
+We will take the entire original torsion group as one set
+\(\Gamma\).
+
+\section{Small sections from the lost places}
+
+Use the canonical cubical metric on \(M_L\), with a rigidification
+at the origin. At a lost \(w\) write \(\mathcal C\) for the good
+abelian model, \(B\) for its special fibre, and \(Z=B^{I_w}\)
+for the fixed subgroup under inertia. The semilinear action on
+\(\mathcal C\) is defined by uniqueness of the N\'eron model;
+inertia acts trivially on the residue field. The inertia group
+is cyclic of order \(e\le D\) prime to the residue characteristic.
+Its action on \(B\) is nontrivial: good specialization of the
+prime-to-residue Tate module would otherwise imply originally
+good reduction by the unramifiedness criterion. The tame fixed
+subgroup \(Z\) is smooth of codimension \(c\ge1\). Every
+\(K_0\)-rational point extends over \(L_w\) to a section reducing
+to \(Z\). This also applies to torsion of order divisible by
+the residue characteristic: no injectivity of reduction is used.
+
+Let \(\alpha\) generate inertia, \(E=Z^0\), and \(J=\im(1-\alpha)\).
+The averaging sum \(\sum_{j=0}^{e-1}\alpha^j\) acts as \([e]\)
+on \(E\) and as zero on \(J\). It follows that \(E\times J\to B\)
+by addition is an isogeny with kernel killed by \(e\), and that
+\(\ker(1-\alpha|_J)\subset J[e]\). Thus the inverse image of
+\(Z\) is a union of at most \(e^{2c}\) translates of \(E\)
+over the geometric residue field. The bundle on the special
+fibre is invariant under \(\alpha\) by uniqueness of the
+cubical extension of \(M_L\). The pulled-back polarization
+is a product: the off-diagonal homomorphism is invariant
+under \(\alpha|_J\), hence kills \((1-\alpha)J=J\).
+Its Euler characteristic is the product of the positive Euler
+characteristics of the restrictions, and is the Euler
+characteristic on \(B\) times the bounded isogeny degree.
+Pullback of sections is injective. Riemann--Roch on the factors
+gives
+\begin{equation}\label{eq:fixed}
+ h^0(Z,M^m|_Z)\ll_{G,D}h^0(C,M)m^{b-c}.
+\end{equation}
+
+The ideal \(I_Z\) in \(\mathcal C\) is locally generated by
+\((\pi,z_1,\ldots,z_c)\), for a uniformizer \(\pi\).
+Its conormal is filtered by a trivial vertical line and a
+trivial rank-\(c\) conormal in \(B\), the latter by subgroup
+translation. Thus \(I_Z^j/I_Z^{j+1}\) has a filtration
+with trivial graded factors totalling rank \(\binom{j+c}c\).
+Take \(k=\lfloor\epsilon m\rfloor\) and
+\(\Lambda_w(k)=H^0(\mathcal C,M^m\otimes I_Z^k)\).
+Its colength in the canonical integral lattice is at most
+\[
+ O_{G,D}\!\left(h^0(C,M)m^{b-c}\binom{k+c}{c+1}\right):
+\]
+filter the sections on the thickening with ideal \(I_Z^k\)
+and use \eqref{eq:fixed}; surjectivity of restriction is not
+needed. Replace the canonical lattice by
+\(\pi^{-\lfloor k/2\rfloor}\Lambda_w(k)\).
+The shift gains \(\lfloor k/2\rfloor h^0(C,M)m^b\) in the
+length budget, whereas the colength costs
+\(O_{G,D}(\epsilon^{c+1}h^0(C,M)m^{b+1})\) to leading
+order. Since \(c\ge1\), a fixed rational \(\epsilon>0\)
+sufficiently small gives net gain at least
+\((\epsilon/4)h^0(C,M)m^{b+1}\) for large \(m\).
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{lem:small}
+For arbitrarily large divisible \(m\) there is a nonzero
+\(s_m\in H^0(C_L,M^m)\) in the modified lattice at every
+lost place, with canonical analytic sup norm at most \(1\)
+at all other places.
+\end{lemma}
+
+\begin{proof}
+For the ordinary canonical metrics, the leading normalized
+logarithmic volume of the archimedean sup ball relative to the
+lattice of finite-place integral sections is zero. Recall
+the approximation argument. Start with a relatively ample
+model of a power \(M^a\) on a normal projective model, taking
+the smooth canonical metric at infinity. Normalize the model
+in the generic covering \([2^j]\). The pullback is relatively
+ample and has generic bundle \(M^{a4^j}\). Upon rescaling by
+\(1/(a4^j)\), the model metrics converge uniformly to the
+canonical metrics by the Tate telescoping construction.
+The normalized top arithmetic intersection tends to zero
+by the projection formula, with scaling \(4^{-j}\) relative
+to the initial normalized intersection. Apply model
+\(\chi\)-Hilbert--Samuel \cite[Theorem A.3.1]{YZ} along
+multiples of \(a4^j\).
+A uniform metric error \(\delta\) changes the logarithmic
+covolume comparison by \(O_{C,L}(\delta m\operatorname{rk}
++ \operatorname{rk})\), using inclusions of norm balls
+and comparing only the finitely many nonidentical local
+metrics; here \(\operatorname{rk}=h^0(C,M)m^b\).
+Thus the leading volume error can be made arbitrarily small
+by fixing \(j\) sufficiently large and then letting \(m\) grow.
+
+The new lattices add at least
+\((\epsilon/4)h^0(C,M)m^{b+1}[L:\QQ]S\) to that logarithmic
+volume. Choose the model precision for this fixed \(C,L\)
+so the approximation error is smaller than the gain. The
+positive leading term beats Minkowski's threshold, whose
+logarithm is \(O_{C,L}(m^b)\). This produces the section.
+No uniform threshold for \(m\) is needed: even a fixed-field
+discriminant term times the rank is of lower order here.
+\end{proof}
+
+\section{The leading jet at an original point}
+
+Write \(N=N_\Gamma\) for \(\Gamma=C(K_0)_{\mathrm{tors}}\)
+and assume \(N\ge1\), since otherwise there is nothing to show.
+Fix \(m\) and \(s_m\) as in Lemma~\ref{lem:small}, with
+\(k=\lfloor\epsilon m\rfloor\). All local norms below are
+taken over the semistable field \(L\). At a finite place
+\(w\) they are normalized by \(|\pi|_w=(\Nm w)^{-1}\) and
+\(n_w=1\). At an archimedean place, \(\|\cdot\|_w\) is the
+unweighted Hermitian norm and \(n_w=1\) or \(2\) according as
+\(w\) is real or complex. The normalized local sum of a
+nonzero vector \(y\) is
+\([L:\QQ]^{-1}\sum_w n_w\log\|y\|_w\), each complex place
+counted once. Its finite part is normalized as in the
+definition of \(S\).
+
+\subsection*{The point}
+Nakamaye's multiplicity estimate \cite{Nak}, as in
+\cite[Proposition 7.2]{GG}, gives a point \(x\) in the union
+of the first \(b\) sumsets of \(\Gamma\), including zero,
+where \(s_m\) has order \(u\) satisfying
+\begin{equation}\label{eq:u}
+ u\le b^2m/N+O_G(1).
+\end{equation}
+This application is geometric and does not require the
+archimedean boxes of the semistable argument. Since \(\Gamma\)
+is a group, \(x\) is an original \(K_0\)-rational torsion
+point, not merely a point over \(L\). This is used twice.
+At each lost place, \(x\) extends to an integral section of
+\(\mathcal C\) reducing to \(Z\) (Section~3). Its canonical
+height is zero.
+
+\subsection*{The obstruction}
+The gain in Lemma~\ref{lem:small} is recorded at a lost place
+as the order of \(\pi^{\lfloor k/2\rfloor}s_m\) along \(Z\).
+Evaluating at \(x\) captures nothing when \(u>0\), because
+then \(s_m(x)=0\). The nonzero object is the leading jet
+\[
+ j_x=\jet^u s_m(x)\in
+ \operatorname{Sym}^u((\operatorname{Lie} C_L)^\vee)\otimes M_x^m .
+\]
+Each of the \(u\) differentiations can consume one power of
+\(I_Z\subseteq(\pi,t)\). Hence the degree-\(u\) coefficients of
+\(\pi^{\lfloor k/2\rfloor}s_m\) keep at least \(\max(0,k-u)\)
+powers of \(\pi\), before the lattice shift
+\(\lfloor k/2\rfloor\) is subtracted. By \eqref{eq:u} the loss
+satisfies only the upper bound \(u\le b^2m/N+O_G(1)\). This
+bound does not make \(u\) small compared with
+\(k\approx\epsilon m\) unless \(N\) is large. So the loss is
+charged against \(S\) and not discarded.
+
+Give \(j_x\) the canonical metric on \(M_x\), the integral
+N\'eron cotangent lattice at finite places, and the quotient
+symmetric-power metric of the Riemann Hermitian form at
+infinity.
+
+\subsection*{Lost places}
+\begin{lemma}\label{lem:lostjet}
+At every place \(w\) of \(L\) above a lost place,
+\begin{equation}\label{eq:lostjet}
+ \log\|j_x\|_w\le-\bigl(k-\lfloor k/2\rfloor-u\bigr)\log\Nm w .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:small}, \(\pi^{\lfloor k/2\rfloor}s_m\)
+belongs to \(I_Z^k\). Take formal coordinates \(t\) of
+\(\mathcal C\) centred at the integral section \(x\), and a
+frame of the cubical model bundle near it. Since \(x\)
+reduces to \(Z\), one has \(I_Z\subseteq(\pi,t)\), so
+\(I_Z^k\subseteq(\pi,t)^k\). Therefore the homogeneous
+coefficients of degree \(u\) of
+\(\pi^{\lfloor k/2\rfloor}s_m\) are divisible by
+\(\pi^{\max(0,k-u)}\). The coefficients of degree less than
+\(u\) vanish. Hence the degree-\(u\) coefficients of \(s_m\),
+which are the coordinates of \(j_x\) in the integral basis,
+have valuation at least
+\(\max(0,k-u)-\lfloor k/2\rfloor\ge k-\lfloor k/2\rfloor-u\).
+These are Taylor coefficients, not derivatives. In particular
+no factorial is divided out, even at a place dividing the
+torsion order. The charge \(u\log\Nm w\) explicitly accounts
+for taking the jet.
+\end{proof}
+
+\subsection*{Other finite places}
+At all other finite places, \(\log\|j_x\|_w\le0\).
+The cubical \(\QQ\)-line bundle on the N\'eron model
+induces the canonical metric on the formal tube around the
+reduction of \(x\), by the local model comparison used in
+\cite[Lemma 7.4]{GG}. We can take divisible \(m\) to clear
+all model denominators. By Lemma~\ref{lem:small} the full
+analytic sup norm of \(s_m\) on the tube is at most \(1\).
+This bounds the formal coefficients by \(1\): apply the
+Gauss norm on smaller polydiscs and let the radii tend to
+\(1\). The degree-\(u\) coefficients give \(j_x\).
+A supremum just over points of the local field with
+its finite residue field would not justify this inference.
+In the semistable estimate quoted in Section~2 the same
+argument works with the twisted analytic sup norm of
+\cite[Proposition 7.1]{GG}: the tropical correction is
+constant on this tube, since translation to the formal
+identity has trivial tropical coordinate.
+
+\subsection*{Archimedean places}
+At infinity pull back to the universal cover in complex
+orthonormal coordinates centred at \(x\), in a holomorphic
+frame with norm \(\exp(-\pi\|z\|^2/2)\)
+\cite[(7.12)--(7.16)]{GG}. The lifted coefficient \(f\) of
+\(s_m\) is bounded by \(\exp(\pi m\|z\|^2/2)\).
+For \(u>0\) and a unit vector \(v\), the degree-\(u\)
+homogeneous part \(P\) of \(f\) satisfies that \(P(v)\) is the
+\(\zeta^u\)-coefficient of \(f(\zeta v)\). Apply Cauchy's
+estimate on this complex line at radius \(\sqrt{u/(\pi m)}\).
+The resulting homogeneous polynomial has sup norm on the
+unit sphere at most \((e\pi m/u)^{u/2}\). Its squared
+quotient symmetric-power norm is \(\binom{u+b-1}{b-1}\) times
+its mean square on that sphere, as follows by integrating
+monomials. Thus
+\[
+ \log\|j_x\|_w\le\frac u2\log\frac{e\pi m}{u}
+ +\frac12\log\binom{u+b-1}{b-1}.
+\]
+For \(u=0\) the sup bound suffices, and \(\log\|j_x\|_w\le0\).
+The first term increases with \(u\) on \((0,\pi m]\) and is at
+most \(\pi m/2\). The second is \(O_G(\log m)\). By
+\eqref{eq:u}, the total normalized archimedean log norm is
+bounded above by
+\begin{equation}\label{eq:arch}
+ O_G\!\left(m\,\frac{1+\log N}{N}\right)+o(m),
+\end{equation}
+where \(o(m)\) refers to \(m\to\infty\) with \(C\) fixed.
+
+\subsection*{Conclusion}
+Apply the jet slope inequality \cite[(7.20)]{GG} over
+the semistable field \(L\) in the canonical metrics.
+The evaluation height is zero, since \(x\) is torsion,
+and the slope gives the lower bound
+\(-O_G(uH_C+1)\) for the normalized local sum of \(j_x\),
+with no discriminant term.
+Lemma~\ref{lem:lostjet}, the bound at the other finite
+places, and \eqref{eq:arch} give upper bounds for the terms
+of that same sum. Summing them, the upper bounds
+\eqref{eq:lostjet} over the places above lost places add up to
+\(-(k-\lfloor k/2\rfloor-u)S\), by the definition of \(S\).
+Comparing the resulting upper bound with the lower bound,
+\[
+ \bigl(k-\lfloor k/2\rfloor-u\bigr)S
+ \le O_G(uH_C+1)+O_G\!\left(m\,\frac{1+\log N}{N}\right)+o(m).
+\]
+Now \(k-\lfloor k/2\rfloor\ge k/2\ge(\epsilon m-1)/2\).
+Insert \eqref{eq:u}, divide by \(m\), and let \(m\) grow
+through the values of Lemma~\ref{lem:small}. Since \(b\le G\),
+this gives
+\[
+ \frac{\epsilon}{2}S\ll_G\frac{S+H_C+1+\log N}{N}.
+\]
+By \eqref{eq:S}, \(H_C\ll_{G,K_0} S\) and \(S\) has a
+positive uniform lower bound. Thus
+\(N\ll_{G,K_0}1+\log N\), which bounds \(N\) uniformly.
+This completes Proposition~\ref{prop:capture}.
+
+\section{Induction over the fixed base field}
+
+We prove \(\#C(K_0)_{\mathrm{tors}}\ll_{G,K_0}h^0(C,M)\)
+in the class of Section~2 by induction on dimension.
+Dimension zero is immediate. For each part in
+Proposition~\ref{prop:capture}, choose a minimizer \(Y/K_0\)
+of \eqref{eq:capture}. The number of images in \(C/Y\)
+is \(O_{G,K_0}(h^0(C,M)/h^0(Y,M|_Y))\).
+Each fibre has at most \(\#Y(K_0)_{\mathrm{tors}}\) points
+by taking differences in the fibre. The subvariety \(Y\)
+inherits semistability at the fixed small primes, and its
+minimal bundle has \(h^0\) at most \(h^0(Y,M|_Y)\).
+Apply induction, cancel the latter factor, and sum over the
+bounded number of parts. Crucially the height input for
+\(Y\) is again over \(K_0\), not over a varying
+semistabilization field for \(C\).
+
+Now \(\Az(A_{K_0})\) belongs to the class, has dimension
+\(8g\), and has \(h^0=1\) for its minimal symmetric ample line
+bundle by \cite[Lemma B.1]{GG}. The factor inclusion
+injects the whole group \(A(K)_{\mathrm{tors}}\) into its
+\(K_0\)-rational torsion. This proves Theorem~\ref{thm:main}.
+
+\textbf{AI disclosure.} OpenAI GPT models were used to develop the proof and generate the initial draft. Anthropic Claude was used to rewrite parts of the proof for clarity.
+
+\begin{thebibliography}{99}
+
+\bibitem{Brun}
+Y. Brunebarbe, \emph{A strong hyperbolicity property of locally
+symmetric varieties}, Ann. Sci. \'Ec. Norm. Sup\'er.
+\textbf{53} (2020), 1545--1560.
+\href{https://arxiv.org/abs/1606.03972}{Preprint}.
+
+\bibitem{GG}
+Z. Gao and K. Gu, \emph{Uniformity in rational torsion and
+small points on abelian varieties},
+\href{https://arxiv.org/abs/2608.22285}{arXiv:2608.22285}, 2026.
+\href{zotero://select/library/items/FBI6UIY7}{Zotero}.
+
+\bibitem{GR}
+\'E. Gaudron and G. R\'emond, \emph{Nombre de petits points
+sur une vari\'et\'e ab\'elienne}, J. Inst. Math. Jussieu
+\textbf{24} (2025), 705--761.
+\href{https://doi.org/10.1017/S1474748024000549}{DOI}.
+
+\bibitem{Nak}
+M. Nakamaye, \emph{Multiplicity estimates on commutative
+algebraic groups}, J. Reine Angew. Math. \textbf{607} (2007),
+217--235.
+
+\bibitem{OAI}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+December 11, 2026 edition.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Pinned preprint}.
+
+\bibitem{Paz}
+F. Pazuki, \emph{Theta height and Faltings height},
+Bull. Soc. Math. France \textbf{140} (2012), 19--49.
+\href{https://doi.org/10.24033/bsmf.2623}{DOI}.
+
+\bibitem{YZ}
+X. Yuan and S.-W. Zhang, \emph{Adelic line bundles on
+quasi-projective varieties}, Theorem A.3.1.
+\href{https://arxiv.org/abs/2105.13587}{Preprint}.
+
+\end{thebibliography}
+\end{document}
